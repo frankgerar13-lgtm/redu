@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="facebook-domain-verification" content="l2wzplmoyaank627tcvaisxxi1u4az" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* Splash Screen Styles */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111827; /* Dark background for a cinematic feel */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease-out, visibility 1s ease-out;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .splash-logo {
+            color: #f9fafb;
+            opacity: 0;
+            animation: fadeInZoom 1.5s ease-out 0.5s forwards;
+        }
+        
+        .splash-subtitle {
+            color: #d1d5db;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 1.5s forwards;
+        }
+
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animation for content sliding */
+        .slide-in {
+            opacity: 0;
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .slide-in-from-left {
+            transform: translateX(-100px);
+        }
+
+        .slide-in-from-right {
+            transform: translateX(100px);
+        }
+
+        .slide-in.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Hero section background */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../videos/Scroll.gif"); 
+			background-repeat: no-repeat;
+            background-size: cover;
+			background-position: center center;
+            width: 100%;
+			height: auto;
+        }
+
+        /* Lower Sections Backgrounds */
+        .section-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+			position: relative;
+			width: 100%;
+            z-index: 0;
+        }
+
+        .section-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Overlay matching body bg-gray-50 */
+            background-color: rgba(120, 120, 120, 0.8); 
+            z-index: -1;
+        }
+
+        .section-bg-white::before {
+            /* Overlay for sections that were originally white */
+            background-color: rgba(120, 120, 120, 0.8);
+        }
+
+        .features-bg {
+            background-image: url('../images/Capture.JPG');
+        }
+
+        .sharing-bg {
+            background-image: url("../images/sharingiscaring.jpg");
+			
+        }
+
+        .circular-economy-bg {
+            background-image: url('../images/Capture.JPG');
+
+		}
+
+/* iPhone Mockup Styles */
+        .iphone-mockup {
+            position: relative;
+            width: 100%;
+            max-width: 300px; /* Control the max size */
+            height: 600px;
+            background-color: #1a1a1a;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 0 0 2px #333, inset 0 0 0 6px #000;
+            padding: 12px;
+            margin: auto;
+        }
+
+        .iphone-mockup-inner {
+            width: 100%;
+            height: 100%;
+            background-color: #f9fafb; /* Screen background */
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iphone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background-color: #1a1a1a;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;			
+        }
+
+	/*Sign-up box*/
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2)
+			position: relative;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            ;
+        }
+        
+        .signup-header {
+            margin-bottom: 30px;
+        }
+        
+        .signup-header h2 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .signup-header p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+            line-height: 1.4;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        @media (max-width: 480px) {
+            .signup-container {
+                padding: 30px 25px;
+            }
+            
+            .signup-header h2 {
+                font-size: 24px;
+            }
+		
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo text-5xl font-bold mb-4 text-center"><img class="img-responsive" src="images/Splash-screen.gif" alt="splash"></div>
+        <p class="splash-subtitle mt-2 text-lg">Bringing you a more sustainable future...</p>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Redu</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#features" class="text-gray-600 hover:text-blue-500 transition duration-300">Benefits</a>
+                <a href="#sharing" class="text-gray-600 hover:text-blue-500 transition duration-300">Share</a>
+                <a href="#circular-economy" class="text-gray-600 hover:text-blue-500 transition duration-300">Shared Economy</a>
+                <a href="#cta" class="bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300">Sign Up</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+            <a href="#features" class="block py-2 text-gray-600 hover:text-blue-500">Benefits</a>
+            <a href="#sharing" class="block py-2 text-gray-600 hover:text-blue-500">Share</a>
+            <a href="#circular-economy" class="block py-2 text-gray-600 hover:text-blue-500">Circular Economy</a>
+            <a href="#cta" class="block mt-2 w-full text-center bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white pt-32 pb-20 md:pt-48 md:pb-32 text-center">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Give your things a second life.</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Join the community that is changing the world, one item at a time. Buy, sell, and trade second-hand items easily and safely.</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <a href="https://shorturl.at/le5ww" class="btn btn-store wow animated bounceInUp rounded-md transition duration-300 transform hover:scale-105">
+						<img class="img-responsive" src="https://www.guidum.com/wp-content/uploads/2023/06/google-play-badge-2.png" alt="Google" width="170" height="56">
+					</a>
+					<a href="#" onclick="alert('👷‍♂️ Coming soon ⚠️'); return false;" class="btn btn-store wow animated bounceInUp rounded-md transition duration-300 transform hover:scale-105">
+						<img class="img-responsive" src="https://www.guidum.com/wp-content/uploads/2023/06/apple-1.png" alt="Apple" width="170" height="48">
+					</a>
+             </div>   
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 section-bg features-bg">
+            <div class="container mx-auto px-6 text-center">
+                 <h3 class="text-3xl text-white font-bold mb-2">Why Redu?</h3>
+                 <p class="text-white mb-12">We're more than an app, we're a movement.</p>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="feature-item p-6 bg-gray dark:text-white rounded-lg shadow-lg">						                    
+                       <div class="section-image w-16 h-16 mx-auto mb-4" viewBox="0 0 20 20"><img class="img-responsive" src="images/timeismoney.png" alt="Clock"></div>				
+						<h4 class="text-xl font-semibold mb-2">Save Time and Money</h4>
+                        <p>Find what you need at incredible prices and sell what you no longer use in minutes. It's easy, fast, and good for your wallet!</p>
+                    </div>
+                    <div class="feature-item p-6 g-gray dark:text-white rounded-lg shadow-lg">
+                       <div class="section-image w-16 h-16 mx-auto mb-4" viewBox="0 0 20 20"><img class="img-responsive" src="images/securepayment.png" alt="Safe"></div>				
+                        <h4 class="text-xl font-semibold mb-2">Safe Community</h4>
+                        <p>With verified profiles and a rating system, you can buy and sell with complete confidence. Your safety is our priority.</p>
+                    </div>
+                    <div class="feature-item p-6 g-gray dark:text-white rounded-lg shadow-lg">
+                       <div class="section-image w-16 h-16 mx-auto mb-4" viewBox="0 0 20 20"><img class="img-responsive" src="images/planet.png" alt="Planet"></div>				
+                        <h4 class="text-xl font-semibold mb-2">Positive Impact</h4>
+                        <p>Every transaction on Redu helps reduce waste and encourages more conscious consumption. Be part of the change toward a greener planet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- Sharing Section -->
+          <section id="sharing" class="py-20 overflow-hidden section-bg sharing-bg">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="md:w-1/2 slide-in slide-in-from-left">
+                        <h3 class="text-3xl text-white font-bold mb-4">The power of <span class="text-white-500">Sharing</span></h3>
+                        <p class="mb-4 text-white">What is no longer useful to you can be a treasure to someone else. Sharing second-hand items isn't just a transaction—it's creating a connection. It's extending the life of a product and the story it carries with it.</p>
+                        <p class="text-white">By selling or trading, you free up space at home, earn extra money, and, most importantly, take part in a culture of generosity and appreciation for resources.</p>
+                    </div>
+                    <div class="md:w-1/2 slide-in slide-in-from-right">
+                         <!-- iPhone Mockup for Circular Economy -->
+                        <div class="iphone-mockup">
+                            <div class="iphone-mockup-inner">
+                                <div class="iphone-notch"></div>
+                                <!-- App Screen Content -->
+                              		<div class="flex-grow p-3 pt-4">
+                                     <div class="space-y-4">
+										 <div class="p-2 bg-100 rounded-lg">
+										<img class="img-responsive" src="images/Compartir_screen.gif" alt="share">
+										</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>   
+		
+        <!-- Circular Economy Section -->
+       <section id="circular-economy" class="py-20 overflow-hidden section-bg circular-economy-bg">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row-reverse items-center justify-between gap-12">
+                     <div class="md:w-1/2 slide-in slide-in-from-right">
+                        <h3 class="text-3xl font-bold mb-4 text-white">Embrace the <span class="text-white-500">Circular Economy</span></h3>
+                        <p class="mb-4 text-white">The circular economy is the future. Instead of the traditional "take-make-dispose" model, we promote a continuous cycle where products and materials stay in use for as long as possible. Reusing, repairing, and recycling are its pillars.</p>
+                        <p class="text-white">With Redu, you become a key player in this model. Every time you buy a second-hand item, you're preventing the production of a new one, saving energy, water, and raw materials. Your choice counts!</p>
+                    </div>
+                    <div class="md:w-1/2 slide-in slide-in-from-left">
+                         <!-- iPhone Mockup for Circular Economy -->
+                        <div class="iphone-mockup">
+                            <div class="iphone-mockup-inner">
+                                <div class="iphone-notch"></div>
+                                <!-- App Screen Content -->
+                                <div class="flex-grow p-3 pt-4">
+                                     <div class="space-y-4">
+										 <div class="p-2 bg-100 rounded-lg">
+										<img class="img-responsive" src="images/Inicio3.gif" alt="Home">
+										</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="py-20 overflow-hidden section-bg sharing-bg">
+            <div class="signup-container mx-auto px-6 text-center">
+                <div class="signup-header justify-center items-center space-x-4">
+                    <h2>Ready to join the revolution?</h2>
+                    <p>Join our community and receive news and exclusive content.</p>
+                </div>
+                
+                <form id="emailForm">
+                    <div class="form-group">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Sign Up
+                    </button>
+                </form>
+                
+                <p class="privacy-note">
+                    We respect your privacy. Your email will not be shared without consent.
+                </p>
+            </div>
+            
+            <script>
+              const form = document.getElementById('emailForm');
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                fetch("https://script.google.com/macros/s/AKfycbxxU_KAMo584UC3NWhY6YgAMzZMVQRv4PqaBXJNCe0bauWVPkqoYM7Nr2waLrkGzc58/exec", {
+                  method: 'POST',
+                  body: new FormData(form)
+                })
+                .then(response => {
+                  if (response.ok) {
+                    alert('🤩 Thank you for being part of our movement! ♻️🌍💚');
+                    form.reset();
+                  } else {
+                    alert('Oops 🤔. Please try again.');
+                  }
+                })
+                .catch(error => {
+                  console.error('Error:', error);
+                  alert('Oops 🤔. Please try again.');
+                });
+              });
+            </script>           
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.facebook.com/profile.php?id=61580266575562" class="hover:text-blue-400">Facebook</a>
+                <a href="#" class="hover:text-blue-400">Tiktok</a>
+                <a href="https://www.instagram.com/redumarkeplace2025/" class="hover:text-blue-400">Instagram</a>
+            </div>
+            <p>&copy; 2025 Redu Marketplace. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Splash Screen Logic
+            const splashScreen = document.getElementById('splash-screen');
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+            }, 3500); // Hide after 3.5 seconds for cinematic effect
+
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Intersection Observer for slide-in animations
+            const slideInElements = document.querySelectorAll('.slide-in');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            slideInElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
