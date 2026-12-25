@@ -100,27 +100,29 @@
         }
 
         /* Lower Sections Backgrounds */
-        .section-bg {
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-			position: relative;
-			width: 100%;
-            z-index: 0;
-        }
+        	.section-bg {
+	    background-size: cover;
+	    background-position: center;
+	    background-attachment: scroll;
+	    position: relative;
+	    width: 100%;
+	    z-index: 0;
+	}
+	
+	@media (min-width: 768px) {
+	    .section-bg {
+	        background-attachment: fixed;
+	    }
+	}
 
-        .section-bg::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            /* Overlay matching body bg-gray-50 */
-            background-color: rgba(120, 120, 120, 0.8); 
-            z-index: -1;
-        }
-
+.section-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Darker/richer scrim so text stays readable while keeping photo detail */
+    background: linear-gradient(rgba(120, 120, 120, 0.8));
+    z-index: -1;
+}
         .section-bg-white::before {
             /* Overlay for sections that were originally white */
             background-color: rgba(120, 120, 120, 0.8);
